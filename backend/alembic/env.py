@@ -7,6 +7,8 @@ from alembic import context
 
 # Import Base and all models so autogenerate can detect schema changes
 from app.db.base import Base
+from app.models.conversations import Conversations, Messages  # noqa: F401
+from app.models.user import Users  # noqa: F401
 
 config = context.config
 

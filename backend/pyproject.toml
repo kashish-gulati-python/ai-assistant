@@ -22,4 +22,5 @@ extend-immutable-calls = ["fastapi.Depends"]
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",
+    "ruff>=0.17.6",
 ]

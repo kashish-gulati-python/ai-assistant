@@ -22,10 +22,15 @@ def add_conversation(db: Session, request: NewConversationRequest, user_id):
     return conversation
 
 def get_all_conversation(db: Session, user_id):
-    return db.query(Conversations).filter(Conversations.user_id==user_id).all()
+    return db.query(Conversations).filter(Conversations.user_id==user_id, Conversations.deleted_at.is_(None)).all()
 
 def get_conversation_details(db: Session, conversation_id, user_id):
-    return db.query(Conversations).filter(Conversations.conversation_id==conversation_id, Conversations.user_id==user_id, Conversations.deleted_at.is_(None)).first()
+    conversation = db.query(Conversations).filter(
+        Conversations.conversation_id==conversation_id, Conversations.user_id==user_id, Conversations.deleted_at.is_(None)
+        ).first()
+    if conversation is None:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    return conversation
 
 def soft_delete_conversation(db: Session, conversation_id, user_id) -> bool:
     now = datetime.now(UTC)

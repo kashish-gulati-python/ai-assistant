@@ -75,7 +75,7 @@ def test_login_user(client):
     response = client.post(
         "/auth/login",
         json={
-            "email": "email",
+            "email": "email@example.com",
             "password": "StrongPassword123",
         },
     )

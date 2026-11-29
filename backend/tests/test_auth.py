@@ -8,8 +8,8 @@ def test_register_user(client, db_session):
     response = client.post(
         "/auth/register",
         json={
-            "name": "Kashish Gulati",
-            "email": "Kashish@example.com",
+            "name": "Name Example",
+            "email": "email@example.com",
             "password": "StrongPassword123",
         },
     )
@@ -18,17 +18,17 @@ def test_register_user(client, db_session):
 
     data = response.json()
 
-    assert data["email"] == "kashish@example.com"
+    assert data["email"] == "email@example.com"
     assert UUID(data["user_id"])
     assert "created_at" in data
 
     # Verify user was saved in the test database
     user = db_session.query(Users).filter_by(
-        email="kashish@example.com"
+        email="email@example.com"
     ).first()
 
     assert user is not None
-    assert user.name == "Kashish Gulati"
+    assert user.name == "Name Example"
 
     # Password must not be stored as plain text
     assert user.password_hash != "StrongPassword123"
@@ -37,8 +37,8 @@ def test_register_user(client, db_session):
 
 def test_register_duplicate_email_returns_409(client):
     payload = {
-        "name": "Kashish Gulati",
-        "email": "kashish@example.com",
+        "name": "Name Example",
+        "email": "email@example.com",
         "password": "StrongPassword123",
     }
 
@@ -53,8 +53,8 @@ def test_register_invalid_password_returns_422(client):
     response = client.post(
         "/auth/register",
         json={
-            "name": "Kashish Gulati",
-            "email": "kashish@example.com",
+            "name": "Name Example",
+            "email": "email@example.com",
             "password": "weakpassword",
         },
     )
@@ -66,8 +66,8 @@ def test_login_user(client):
     client.post(
         "/auth/register",
         json={
-            "name": "Kashish Gulati",
-            "email": "kashish@example.com",
+            "name": "Name Example",
+            "email": "email@example.com",
             "password": "StrongPassword123",
         },
     )
@@ -75,7 +75,7 @@ def test_login_user(client):
     response = client.post(
         "/auth/login",
         json={
-            "email": "kashish@example.com",
+            "email": "email",
             "password": "StrongPassword123",
         },
     )
@@ -92,8 +92,8 @@ def test_login_invalid_password_returns_401(client):
     client.post(
         "/auth/register",
         json={
-            "name": "Kashish Gulati",
-            "email": "kashish@example.com",
+            "name": "Name Example",
+            "email": "email@example.com",
             "password": "StrongPassword123",
         },
     )
@@ -101,7 +101,7 @@ def test_login_invalid_password_returns_401(client):
     response = client.post(
         "/auth/login",
         json={
-            "email": "kashish@example.com",
+            "email": "email@example.com",
             "password": "WrongPassword123",
         },
     )
@@ -113,8 +113,8 @@ def test_get_me_with_token(client):
     client.post(
         "/auth/register",
         json={
-            "name": "Kashish Gulati",
-            "email": "kashish@example.com",
+            "name": "Name Example",
+            "email": "email@example.com",
             "password": "StrongPassword123",
         },
     )
@@ -122,7 +122,7 @@ def test_get_me_with_token(client):
     login_response = client.post(
         "/auth/login",
         json={
-            "email": "kashish@example.com",
+            "email": "email@example.com",
             "password": "StrongPassword123",
         },
     )
@@ -138,8 +138,8 @@ def test_get_me_with_token(client):
 
     data = response.json()
 
-    assert data["name"] == "Kashish Gulati"
-    assert data["email"] == "kashish@example.com"
+    assert data["name"] == "Name Example"
+    assert data["email"] == "email@example.com"
 
 
 def test_get_me_without_token_returns_401(client):

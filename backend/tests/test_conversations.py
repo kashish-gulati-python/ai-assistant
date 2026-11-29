@@ -3,11 +3,11 @@ from uuid import uuid4
 from app.models.conversations import Conversations
 
 
-def register_and_login(client, email="kashish@example.com"):
+def register_and_login(client, email="email@example.com"):
     client.post(
         "/auth/register",
         json={
-            "name": "Kashish Gulati",
+            "name": "Name Example",
             "email": email,
             "password": "StrongPassword123",
         },

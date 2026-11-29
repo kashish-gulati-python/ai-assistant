@@ -27,6 +27,3 @@ def get_user(db: Session, request: LoginUserRequest) -> dict[str, str]:
         raise HTTPException(status_code=401, detail="Invalid email or password")
     access_token = create_access_token(subject=str(user.user_id))
     return {"access_token": access_token, "token_type": "bearer"}
-
-def get_users(db: Session):
-    return db.query(Users).all()
